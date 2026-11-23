@@ -1,5 +1,6 @@
 package org.ioopm.calculator.ast;
 
+
 public abstract class SymbolicExpression {
 
     public boolean isConstant() {
@@ -16,5 +17,11 @@ public abstract class SymbolicExpression {
 
     public int getPriority() {
         return 10;
+    }
+
+    public abstract SymbolicExpression eval(Environment vars);
+
+    public boolean isCommand(){
+        return false;
     }
 }

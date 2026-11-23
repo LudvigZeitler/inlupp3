@@ -1,7 +1,7 @@
 package org.ioopm.calculator.ast;
 
 public abstract class Unary extends SymbolicExpression {
-    private SymbolicExpression arg;
+    protected SymbolicExpression arg;
 
     public Unary (SymbolicExpression arg) {
         this.arg = arg;
@@ -14,5 +14,15 @@ public abstract class Unary extends SymbolicExpression {
     public String toString() {
         return this.getName() + "(" + this.arg.toString() + ")"; 
     }
+
+    public boolean equals(Object other) {
+        if(other instanceof Unary){
+            return this.equals((Unary) other) && this.arg.equals(((Unary) other).arg);
+        }
+        else{
+            return false;
+        }
+    }
+
 }
 

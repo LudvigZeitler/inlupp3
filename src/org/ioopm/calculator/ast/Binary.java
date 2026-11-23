@@ -1,8 +1,8 @@
 package org.ioopm.calculator.ast;
 
 public abstract class Binary extends SymbolicExpression{
-    private SymbolicExpression lhs;
-    private SymbolicExpression rhs;
+    protected SymbolicExpression lhs;
+    protected SymbolicExpression rhs;
 
     public Binary (SymbolicExpression lhs, SymbolicExpression rhs) {
         this.lhs = lhs;
@@ -22,4 +22,16 @@ public abstract class Binary extends SymbolicExpression{
         
         return lhsstr + " " + this.getName() + " " + rhsstr;
     }
+
+    public boolean equals(Object other) {
+        if(other instanceof Binary){
+            return this.equals((Binary)other) && 
+                   this.lhs.equals(((Binary) other).lhs) &&     
+                   this.rhs.equals(((Binary) other).rhs);
+        }
+        else{
+            return false;
+        }
+    }
+
 }
