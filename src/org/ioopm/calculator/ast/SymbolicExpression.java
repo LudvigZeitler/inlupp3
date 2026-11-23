@@ -13,4 +13,8 @@ public abstract class SymbolicExpression {
     public String getName() {
         throw new RuntimeException("getName() called on expression with no operator");
     }
+
+    public int getPriority() {
+        return 10;
+    }
 }

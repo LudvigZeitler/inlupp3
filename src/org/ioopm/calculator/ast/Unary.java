@@ -10,5 +10,9 @@ public abstract class Unary extends SymbolicExpression {
     public int getPriority() {
         return 8;
     }
+
+    public String toString() {
+        return this.getName() + "(" + this.arg.toString() + ")"; 
+    }
 }
 
