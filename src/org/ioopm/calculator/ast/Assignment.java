@@ -27,6 +27,9 @@ public class Assignment extends Binary {
 
     public SymbolicExpression eval(Environment vars) {
         SymbolicExpression ls = this.lhs.eval(vars);
+        if(this.rhs.isConstant()) {
+            throw new IllegalAssignmentException("Error: cannot redefine named constant '" + rhs + "'");
+        }
         vars.put((Variable)this.rhs, ls);
         return ls;
     }

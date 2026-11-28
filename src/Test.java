@@ -1,5 +1,5 @@
 import org.ioopm.calculator.ast.*;
-import java.util.HashMap;
+
 
 public class Test {
 
@@ -55,10 +55,17 @@ public class Test {
        testEvaluating(a, a1, vars);
        testEvaluating(c4, v1, vars);
        testEvaluating(c5, a1, vars);
+       
 
     //    testEvaluating("5.0 + x", a);
     //    testEvaluating("(5.0 + x) * 2.0", m);
        testEvaluating(s1, s, vars);
        testEvaluating(c4, a2, vars);
+
+       testPrinting("Answer", Constants.namedConstants.get("Answer"));
+       NamedConstant c6 = Constants.namedConstants.get("Answer");
+       Addition a3 = new Addition(c6, c6);
+       Constant c7 = new Constant(84);
+       testEvaluating(c7, a3, vars);
     }
 }
