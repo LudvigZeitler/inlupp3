@@ -1,7 +1,5 @@
 package org.ioopm.calculator.ast;
 
-import java.util.HashMap;
-
 public class Log extends Unary {
     
     public Log (SymbolicExpression arg) {
@@ -26,7 +24,7 @@ public class Log extends Unary {
         if (arg.isConstant()) {
             return new Constant(Math.log10(arg.getValue()));
         } else {
-            return new Sin(arg);
+            return new Log(arg);
         }
     }
 }

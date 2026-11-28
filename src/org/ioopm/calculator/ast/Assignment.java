@@ -1,7 +1,5 @@
 package org.ioopm.calculator.ast;
 
-import java.util.HashMap;
-
 public class Assignment extends Binary {
 
     public Assignment (SymbolicExpression lhs, SymbolicExpression rhs) {

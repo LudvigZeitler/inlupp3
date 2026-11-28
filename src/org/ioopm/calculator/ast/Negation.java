@@ -1,7 +1,5 @@
 package org.ioopm.calculator.ast;
 
-import java.util.HashMap;
-
 public class Negation extends Unary {
     
     public Negation (SymbolicExpression arg) {
@@ -9,7 +7,7 @@ public class Negation extends Unary {
     }
 
     public String getName() {
-        return "NEG";
+        return "-";
     }
 
     public boolean equals(Object other) {
@@ -26,7 +24,7 @@ public class Negation extends Unary {
         if (arg.isConstant()) {
             return new Constant(-(arg.getValue()));
         } else {
-            return new Sin(arg);
+            return new Negation(arg);
         }
     }
 }

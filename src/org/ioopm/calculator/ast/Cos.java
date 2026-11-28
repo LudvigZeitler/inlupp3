@@ -1,7 +1,5 @@
 package org.ioopm.calculator.ast;
 
-import java.util.HashMap;
-
 public class Cos extends Unary {
     
     public Cos (SymbolicExpression arg) {
@@ -26,7 +24,7 @@ public class Cos extends Unary {
         if (arg.isConstant()) {
             return new Constant(Math.cos(arg.getValue()));
         } else {
-            return new Sin(arg);
+            return new Cos(arg);
         }
     }
 }

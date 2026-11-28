@@ -1,6 +1,5 @@
 package org.ioopm.calculator.ast;
 
-import java.util.HashMap;
 
 public class Exp extends Unary {
     
@@ -26,7 +25,7 @@ public class Exp extends Unary {
         if (arg.isConstant()) {
             return new Constant(Math.exp(arg.getValue()));
         } else {
-            return new Sin(arg);
+            return new Exp(arg);
         }
     }
 }

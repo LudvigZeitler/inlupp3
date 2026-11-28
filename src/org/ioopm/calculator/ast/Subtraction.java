@@ -1,7 +1,5 @@
 package org.ioopm.calculator.ast;
 
-import java.util.HashMap;
-
 public class Subtraction extends Binary {
 
     public Subtraction (SymbolicExpression lhs, SymbolicExpression rhs) {

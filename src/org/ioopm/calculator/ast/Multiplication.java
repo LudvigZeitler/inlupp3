@@ -1,7 +1,5 @@
 package org.ioopm.calculator.ast;
 
-import java.util.HashMap;
-
 public class Multiplication extends Binary {
 
     public Multiplication (SymbolicExpression lhs, SymbolicExpression rhs) {
