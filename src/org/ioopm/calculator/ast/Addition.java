@@ -29,6 +29,9 @@ public class Addition extends Binary {
         if (ls.isConstant() && rs.isConstant()) {
             return new Constant((ls.getValue()) + (rs.getValue()));
         } else {
+            if(rs.isConstant() && (rs.getValue() < 0)) {
+                return new Subtraction(ls, new Constant(-1 * rs.getValue()));
+            }
             return new Addition(ls, rs);
         }
     }

@@ -10,6 +10,10 @@ public class Negation extends Unary {
         return "-";
     }
 
+    public SymbolicExpression getArg() {
+        return this.arg;
+    }
+
     public boolean equals(Object other) {
         if(other instanceof Negation){
             return true;
@@ -24,6 +28,9 @@ public class Negation extends Unary {
         if (arg.isConstant()) {
             return new Constant(-(arg.getValue()));
         } else {
+            if(arg instanceof Negation) {
+                return ((Negation)arg).getArg();
+            }
             return new Negation(arg);
         }
     }
